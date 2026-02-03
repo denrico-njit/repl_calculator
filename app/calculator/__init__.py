@@ -1,0 +1,44 @@
+from app.operations import addition, subtraction, multiplication, division
+
+def calculator():
+    """Basic REPL Calculator -- unusable but instructive!"""
+    print("This could be a calculator. Type 'quit' to quit.")
+    
+    # main loop for the calculator
+    while True:
+        expression = input("Enter an operation (add, subtract, multiply, divide) and two numbers," \
+        " all separated by spaces,\n or 'quit' to quit: ")
+
+        if expression.lower() == 'quit':
+            print('Exiting')
+            break
+
+        try:
+            #split user input on whitespace
+            operation, n1, n2 = expression.split()
+            #Input validation:
+            #ensure operation exists - raise error if not
+            if operation not in ['add', 'subtract', 'multiply', 'divide']:
+                raise ValueError
+            #convert to floats if possible
+            n1, n2 = float(n1), float(n2)
+        except ValueError:
+            print("Invalid input. Please follow the format: <operation> <num1> <num2>\n")
+            continue
+
+
+        if operation == 'add':
+            result = addition(n1, n2)
+        elif operation == 'subtract':
+            result = subtraction(n1, n2)
+        elif operation == 'multiply':
+            result = multiplication(n1, n2)
+        elif operation == 'divide':
+            try:
+                result = division(n1, n2)
+            except ValueError as e:
+                # Handle division by zero errors
+                print(e)
+                continue
+        
+        print(f"Result: {result}")
