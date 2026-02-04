@@ -1,13 +1,14 @@
 from app.operations import addition, subtraction, multiplication, division
 
 def calculator():
-    """Basic REPL Calculator -- unusable but instructive!"""
-    print("This could be a calculator. Type 'quit' to quit.")
+    """Basic REPL Calculator -- Not particularly useful, but instructive!"""
+    print("World's Most Mediocre REPL Calculator\n")
     
     # main loop for the calculator
     while True:
-        expression = input("Enter an operation (add, subtract, multiply, divide) and two numbers," \
-        " all separated by spaces,\n or 'quit' to quit: ")
+        print("Enter an operation (add, subtract, multiply, divide) and two numbers, or 'quit' to quit.")
+        print("e.g. add 1 2")
+        expression = input("Expression: ")
 
         if expression.lower() == 'quit':
             print('Exiting')
@@ -41,4 +42,4 @@ def calculator():
                 print(e)
                 continue
         
-        print(f"Result: {result}")
+        print(f"Result: {result}\n")
